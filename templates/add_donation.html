@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Donation</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-4">
+    <h2 class="mb-4">Add Donation</h2>
+    <form method="POST" class="row g-3">
+        <div class="col-md-6">
+            <label>Donor</label>
+            <select name="donor_id" class="form-select" required>
+                {% for donor in donors %}
+                <option value="{{ donor.donor_id }}">{{ donor.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-6">
+            <label>Amount</label>
+            <input name="amount" type="number" step="0.01" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+            <label>Mode</label>
+            <select name="mode" class="form-select" required>
+                <option value="Cash">Cash</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Credit Card">Credit Card</option>
+                <option value="UPI">UPI</option>
+                <option value="PayPal">PayPal</option>
+                <option value="Cheque">Cheque</option>
+            </select>
+        </div>
+        <div class="col-md-6">
+            <label>Purpose</label>
+            <select name="purpose_id" class="form-select" required>
+                {% for p in purposes %}
+                <option value="{{ p.purpose_id }}">{{ p.purpose_name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-12">
+            <button type="submit" class="btn btn-success">Add Donation</button>
+        </div>
+    </form>
+</body>
+</html>
